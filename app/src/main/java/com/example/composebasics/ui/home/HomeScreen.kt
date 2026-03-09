@@ -43,12 +43,13 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-@Preview
 fun HomeScreen(
-    viewModel: HomeViewModel = viewModel()
+    viewModelFactory: ViewModelProvider.Factory? = null,
+    viewModel: HomeViewModel = viewModel(factory = viewModelFactory)
 ) {
     val state by viewModel.uiState.collectAsState()
     var title by remember { mutableStateOf("") }
